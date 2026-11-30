@@ -2136,7 +2136,8 @@ const BILLING_TEXT = {
         notReady: "Die Kaufprüfung ist noch nicht bereit. Bitte versuche es später erneut.",
         pending: "Dein Kauf ist noch nicht bestätigt. Sobald Google Play die Zahlung abgeschlossen hat, öffne die App erneut, um den Kauf wiederherzustellen.",
         thanks: "Vielen Dank! AquaDiagnose Premium wurde freigeschaltet.",
-        failed: "Premium konnte nicht freigeschaltet werden: "
+        failed: "Premium konnte nicht freigeschaltet werden: ",
+        chromeRequired: "Käufe funktionieren nur, wenn die App in Google Chrome läuft. Bitte stelle Chrome als Standardbrowser ein (Einstellungen → Apps → Standard-Apps → Browser-App), schließe AquaDiagnose komplett und öffne die App erneut."
     },
     en: {
         unreachable: "The purchase verification is not reachable. Please try again later.",
@@ -2147,7 +2148,8 @@ const BILLING_TEXT = {
         notReady: "The purchase verification is not ready yet. Please try again later.",
         pending: "Your purchase is not confirmed yet. Once Google Play has completed the payment, reopen the app to restore the purchase.",
         thanks: "Thank you! AquaDiagnose Premium has been unlocked.",
-        failed: "Premium could not be unlocked: "
+        failed: "Premium could not be unlocked: ",
+        chromeRequired: "Purchases only work when the app runs in Google Chrome. Please set Chrome as your default browser (Settings → Apps → Default apps → Browser app), close AquaDiagnose completely and open the app again."
     }
 };
 
@@ -2198,6 +2200,11 @@ async function restorePlayPurchases(service) {
     return false;
 }
 
+// Only Chrome can host Play Billing in the TWA; other default browsers (e.g. Edge) reject the method.
+function isUnsupportedPaymentMethod(error) {
+    return error.name === 'NotSupportedError' || /unsupported payment method/i.test(error.message || '');
+}
+
 async function buyGooglePlayPremium() {
     if (purchaseInProgress) return;
     if (typeof window.getDigitalGoodsService !== 'function' || typeof window.PaymentRequest !== 'function') {
@@ -2246,7 +2253,9 @@ async function buyGooglePlayPremium() {
         if (paymentResponse && !isPremiumUser) {
             await paymentResponse.complete('fail').catch(() => {});
         }
-        if (error.name !== 'AbortError') {
+        if (isUnsupportedPaymentMethod(error)) {
+            alert(billingText("chromeRequired"));
+        } else if (error.name !== 'AbortError') {
             alert(billingText("failed") + error.message);
         }
     } finally {

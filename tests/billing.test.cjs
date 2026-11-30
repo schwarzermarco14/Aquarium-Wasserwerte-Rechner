@@ -160,3 +160,10 @@ test('published association includes the certificate extracted from the installe
   assert.ok(target.sha256_cert_fingerprints.includes('9A:13:E5:C4:BE:78:05:5A:D9:7D:78:AF:27:48:C2:23:9F:17:A3:26:1C:D0:D0:70:5A:0C:A0:17:81:72:83:4C'));
   for (const fingerprint of target.sha256_cert_fingerprints) assert.match(fingerprint, /^([A-F0-9]{2}:){31}[A-F0-9]{2}$/);
 });
+
+test('a browser without Play Billing support asks the user to switch to Chrome', async () => {
+  const a = app({ showError: Object.assign(new Error('unsupported payment method'), { name: 'NotSupportedError' }) });
+  await a.context.buyGooglePlayPremium();
+  assert.equal(a.premium(), false);
+  assert.match(a.alerts[0], /Chrome als Standardbrowser/);
+});
