@@ -4,9 +4,8 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.schwarzermarco14.aquadiagnose2",
-      "sha256_cert_fingerprints": [
-        "1D:11:5A:D2:00:2D:32:D6:B2:87:91:54:E3:A2:18:7A:CA:59:90:50:59:D0:39:D2:E9:5B:A0:0F:BF:86:EA:F6"
-      ]
+      "sha256_cert_fingerprints": 
+       ["1D:11:5A:D2:00:2D:32:D6:B2:87:91:54:E3:A2:18:7A:CA:59:90:50:59:D0:39:D2:E9:5B:A0:0F:BF:86:EA:F6"]
     }
   }
 ]
