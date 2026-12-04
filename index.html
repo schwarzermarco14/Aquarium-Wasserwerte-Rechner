@@ -405,13 +405,13 @@ line-height: 1.5;
 <div class="question-block">
 <label class="main-label" data-i18n="lbl_filtermedia">Welche Filtermedien werden verwendet?</label>
 <div class="media-grid">
-<label><input type="checkbox" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_ceramic">Keramische Filtermedien</span></label>
-<label><input type="checkbox" class="fm-chk" checked onchange="saveDataAuto()"> <span data-i18n="fm_sponge">Filterschwamm</span></label>
-<label><input type="checkbox" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_clay">Blähton</span></label>
-<label><input type="checkbox" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_lava">Lavastein</span></label>
-<label><input type="checkbox" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_carbon">Aktivkohle</span></label>
-<label><input type="checkbox" class="fm-chk" checked onchange="saveDataAuto()"> <span data-i18n="fm_floss">Filterwatte</span></label>
-<label><input type="checkbox" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_zeolite">Zeolith</span></label>
+<label><input type="checkbox" id="chk_fm_ceramic" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_ceramic">Keramische Filtermedien</span></label>
+<label><input type="checkbox" id="chk_fm_sponge" class="fm-chk" checked onchange="saveDataAuto()"> <span data-i18n="fm_sponge">Filterschwamm</span></label>
+<label><input type="checkbox" id="chk_fm_clay" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_clay">Blähton</span></label>
+<label><input type="checkbox" id="chk_fm_lava" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_lava">Lavastein</span></label>
+<label><input type="checkbox" id="chk_fm_carbon" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_carbon">Aktivkohle</span></label>
+<label><input type="checkbox" id="chk_fm_floss" class="fm-chk" checked onchange="saveDataAuto()"> <span data-i18n="fm_floss">Filterwatte</span></label>
+<label><input type="checkbox" id="chk_fm_zeolite" class="fm-chk" onchange="saveDataAuto()"> <span data-i18n="fm_zeolite">Zeolith</span></label>
 </div>
 </div>
 <div class="form-group"><label data-i18n="lbl_clean_interval">In welchem Abstand wird der Filter gereinigt (in Wochen)?</label><input type="text" id="inp_clean" placeholder="z. B. 2" data-i18n-placeholder="ph_clean_interval" oninput="saveDataAuto()"></div>
@@ -595,11 +595,11 @@ line-height: 1.5;
 <div class="question-block" style="margin-top: 15px;">
 <label class="main-label" data-i18n="lbl_feeding">Fütterung:</label>
 <div class="media-grid">
-<label class="check-group"><input type="checkbox" class="fd-chk" onchange="saveDataAuto()"> <span data-i18n="fd_live">Lebendfutter</span></label>
-<label class="check-group"><input type="checkbox" class="fd-chk" onchange="saveDataAuto()"> <span data-i18n="fd_frozen">Frostfutter</span></label>
-<label class="check-group"><input type="checkbox" class="fd-chk" onchange="saveDataAuto()"> <span data-i18n="fd_flakes">Flockenfutter</span></label>
-<label class="check-group"><input type="checkbox" class="fd-chk" checked onchange="saveDataAuto()"> <span data-i18n="fd_granule">Granulatfutter</span></label>
-<label class="check-group"><input type="checkbox" class="fd-chk" checked onchange="saveDataAuto()"> <span data-i18n="fd_tabs">Wels-Tabs / Chips</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fd_live" class="fd-chk" onchange="saveDataAuto()"> <span data-i18n="fd_live">Lebendfutter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fd_frozen" class="fd-chk" onchange="saveDataAuto()"> <span data-i18n="fd_frozen">Frostfutter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fd_flakes" class="fd-chk" onchange="saveDataAuto()"> <span data-i18n="fd_flakes">Flockenfutter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fd_granule" class="fd-chk" checked onchange="saveDataAuto()"> <span data-i18n="fd_granule">Granulatfutter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fd_tabs" class="fd-chk" checked onchange="saveDataAuto()"> <span data-i18n="fd_tabs">Wels-Tabs / Chips</span></label>
 </div>
 </div>
 <div class="form-group" style="margin-top: 12px;">
@@ -623,47 +623,47 @@ line-height: 1.5;
 <div class="question-block">
 <label class="main-label" data-i18n="lbl_sym_algae">Welche Algen treten auf?</label>
 <div class="media-grid">
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Grüne Fadenalgen" onchange="saveDataAuto()"> <span data-i18n="alg_green_thread">Grüne Fadenalgen</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Grüne Punktalgen (GSA)" onchange="saveDataAuto()"> <span data-i18n="alg_green_spot">Grüne Punktalgen (GSA)</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Cyanobakterien" onchange="saveDataAuto()"> <span data-i18n="alg_cyano">Cyanobakterien</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Pinselalgen / Bartalgen (BBA)" onchange="saveDataAuto()"> <span data-i18n="alg_brush">Pinselalgen / Bartalgen (BBA)</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Spirogyra" onchange="saveDataAuto()"> <span data-i18n="alg_spirogyra">Spirogyra</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Kieselalgen" onchange="saveDataAuto()"> <span data-i18n="alg_diatoms">Kieselalgen</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Grüner Belag auf den Scheiben" onchange="saveDataAuto()"> <span data-i18n="alg_glass">Grüner Belag auf den Scheiben</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Grüne Wasserblüte" onchange="saveDataAuto()"> <span data-i18n="alg_bloom">Grüne Wasserblüte</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_green_thread" class="symptom-chk" value="Grüne Fadenalgen" onchange="saveDataAuto()"> <span data-i18n="alg_green_thread">Grüne Fadenalgen</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_green_spot" class="symptom-chk" value="Grüne Punktalgen (GSA)" onchange="saveDataAuto()"> <span data-i18n="alg_green_spot">Grüne Punktalgen (GSA)</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_cyano" class="symptom-chk" value="Cyanobakterien" onchange="saveDataAuto()"> <span data-i18n="alg_cyano">Cyanobakterien</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_brush" class="symptom-chk" value="Pinselalgen / Bartalgen (BBA)" onchange="saveDataAuto()"> <span data-i18n="alg_brush">Pinselalgen / Bartalgen (BBA)</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_spirogyra" class="symptom-chk" value="Spirogyra" onchange="saveDataAuto()"> <span data-i18n="alg_spirogyra">Spirogyra</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_diatoms" class="symptom-chk" value="Kieselalgen" onchange="saveDataAuto()"> <span data-i18n="alg_diatoms">Kieselalgen</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_glass" class="symptom-chk" value="Grüner Belag auf den Scheiben" onchange="saveDataAuto()"> <span data-i18n="alg_glass">Grüner Belag auf den Scheiben</span></label>
+<label class="check-group"><input type="checkbox" id="chk_alg_bloom" class="symptom-chk" value="Grüne Wasserblüte" onchange="saveDataAuto()"> <span data-i18n="alg_bloom">Grüne Wasserblüte</span></label>
 </div>
 </div>
 <div class="question-block" style="margin-top: 15px;">
 <label class="main-label" data-i18n="lbl_sym_plants">Pflanzenprobleme:</label>
 <div class="media-grid">
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Kein Wachstum" onchange="saveDataAuto()"> <span data-i18n="pl_no_growth">Kein Wachstum</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Verblassen / Farbverlust" onchange="saveDataAuto()"> <span data-i18n="pl_fade">Verblassen / Farbverlust</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Löcher in den Blättern" onchange="saveDataAuto()"> <span data-i18n="pl_holes">Löcher in den Blättern</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Blattzerfall / Pflanzenmelt" onchange="saveDataAuto()"> <span data-i18n="pl_melt">Blattzerfall / Pflanzenmelt</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Stängelfäule" onchange="saveDataAuto()"> <span data-i18n="pl_rot">Stängelfäule</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Vergilbende Blätter" onchange="saveDataAuto()"> <span data-i18n="pl_yellow">Vergilbende Blätter</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Kleine deformierte Blätter" onchange="saveDataAuto()"> <span data-i18n="pl_deformed">Kleine, deformierte neue Blätter</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Abfallende untere Blätter" onchange="saveDataAuto()"> <span data-i18n="pl_drop">Abfallende untere Blätter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_no_growth" class="symptom-chk" value="Kein Wachstum" onchange="saveDataAuto()"> <span data-i18n="pl_no_growth">Kein Wachstum</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_fade" class="symptom-chk" value="Verblassen / Farbverlust" onchange="saveDataAuto()"> <span data-i18n="pl_fade">Verblassen / Farbverlust</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_holes" class="symptom-chk" value="Löcher in den Blättern" onchange="saveDataAuto()"> <span data-i18n="pl_holes">Löcher in den Blättern</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_melt" class="symptom-chk" value="Blattzerfall / Pflanzenmelt" onchange="saveDataAuto()"> <span data-i18n="pl_melt">Blattzerfall / Pflanzenmelt</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_rot" class="symptom-chk" value="Stängelfäule" onchange="saveDataAuto()"> <span data-i18n="pl_rot">Stängelfäule</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_yellow" class="symptom-chk" value="Vergilbende Blätter" onchange="saveDataAuto()"> <span data-i18n="pl_yellow">Vergilbende Blätter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_deformed" class="symptom-chk" value="Kleine deformierte Blätter" onchange="saveDataAuto()"> <span data-i18n="pl_deformed">Kleine, deformierte neue Blätter</span></label>
+<label class="check-group"><input type="checkbox" id="chk_pl_drop" class="symptom-chk" value="Abfallende untere Blätter" onchange="saveDataAuto()"> <span data-i18n="pl_drop">Abfallende untere Blätter</span></label>
 </div>
 </div>
 <div class="question-block" style="margin-top: 15px;">
 <label class="main-label" data-i18n="lbl_sym_fish">Fische und Wirbellose:</label>
 <div class="media-grid">
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Schnappen nach Luft" onchange="saveDataAuto()"> <span data-i18n="fi_air">Schnappen nach Luft an der Oberfläche</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Teilnahmslosigkeit" onchange="saveDataAuto()"> <span data-i18n="fi_apathy">Teilnahmslosigkeit / Appetitlosigkeit</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Todesfälle" onchange="saveDataAuto()"> <span data-i18n="fi_deaths">Todesfälle in den letzten Tagen</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Weiße Punkte" onchange="saveDataAuto()"> <span data-i18n="fi_spots">Weiße Punkte oder Beläge auf Fischen</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Ausgefranste Flossen" onchange="saveDataAuto()"> <span data-i18n="fi_fins">Ausgefranste oder sich auflösende Flossen</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fi_air" class="symptom-chk" value="Schnappen nach Luft" onchange="saveDataAuto()"> <span data-i18n="fi_air">Schnappen nach Luft an der Oberfläche</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fi_apathy" class="symptom-chk" value="Teilnahmslosigkeit" onchange="saveDataAuto()"> <span data-i18n="fi_apathy">Teilnahmslosigkeit / Appetitlosigkeit</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fi_deaths" class="symptom-chk" value="Todesfälle" onchange="saveDataAuto()"> <span data-i18n="fi_deaths">Todesfälle in den letzten Tagen</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fi_spots" class="symptom-chk" value="Weiße Punkte" onchange="saveDataAuto()"> <span data-i18n="fi_spots">Weiße Punkte oder Beläge auf Fischen</span></label>
+<label class="check-group"><input type="checkbox" id="chk_fi_fins" class="symptom-chk" value="Ausgefranste Flossen" onchange="saveDataAuto()"> <span data-i18n="fi_fins">Ausgefranste oder sich auflösende Flossen</span></label>
 </div>
 </div>
 <div class="question-block" style="margin-top: 15px;">
 <label class="main-label" data-i18n="lbl_sym_water">Wasser und Erscheinungsbild:</label>
 <div class="media-grid">
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Trübes Wasser" onchange="saveDataAuto()"> <span data-i18n="wa_turbid">Trübes Wasser</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Gelbe Wasserfärbung" onchange="saveDataAuto()"> <span data-i18n="wa_yellow">Gelbe oder teefarbene Wasserfärbung</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Mineralische Ablagerungen" onchange="saveDataAuto()"> <span data-i18n="wa_deposits">Mineralische Ablagerungen auf Scheiben/Technik</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Unangenehmer Geruch" onchange="saveDataAuto()"> <span data-i18n="wa_odor">Unangenehmer Geruch</span></label>
-<label class="check-group"><input type="checkbox" class="symptom-chk" value="Weißer Belag auf Holz" onchange="saveDataAuto()"> <span data-i18n="wa_biofilm">Weißer Belag oder Biofilm auf Holz</span></label>
+<label class="check-group"><input type="checkbox" id="chk_wa_turbid" class="symptom-chk" value="Trübes Wasser" onchange="saveDataAuto()"> <span data-i18n="wa_turbid">Trübes Wasser</span></label>
+<label class="check-group"><input type="checkbox" id="chk_wa_yellow" class="symptom-chk" value="Gelbe Wasserfärbung" onchange="saveDataAuto()"> <span data-i18n="wa_yellow">Gelbe oder teefarbene Wasserfärbung</span></label>
+<label class="check-group"><input type="checkbox" id="chk_wa_deposits" class="symptom-chk" value="Mineralische Ablagerungen" onchange="saveDataAuto()"> <span data-i18n="wa_deposits">Mineralische Ablagerungen auf Scheiben/Technik</span></label>
+<label class="check-group"><input type="checkbox" id="chk_wa_odor" class="symptom-chk" value="Unangenehmer Geruch" onchange="saveDataAuto()"> <span data-i18n="wa_odor">Unangenehmer Geruch</span></label>
+<label class="check-group"><input type="checkbox" id="chk_wa_biofilm" class="symptom-chk" value="Weißer Belag auf Holz" onchange="saveDataAuto()"> <span data-i18n="wa_biofilm">Weißer Belag oder Biofilm auf Holz</span></label>
 </div>
 </div>
 <button type="submit" class="btn-red" data-i18n="btn_analyze">Analysieren & im Kalender speichern</button>
