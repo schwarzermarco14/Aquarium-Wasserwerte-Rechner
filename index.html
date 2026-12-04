@@ -129,6 +129,9 @@ font-size: 0.85rem;
 text-align: right;
 }
 .form-group select { text-align-last: right; }
+.feeding-freq { display: flex; align-items: center; gap: 6px; }
+.form-group .feeding-freq input { width: 60px; }
+.form-group .feeding-freq select { width: 120px; }
 .question-block { margin-bottom: 12px; font-size: 0.85rem; }
 .question-block label.main-label { display: block; margin-bottom: 6px; color: var(--text); }
 .radio-row { display: flex; gap: 20px; margin-top: 4px; }
@@ -604,15 +607,14 @@ line-height: 1.5;
 </div>
 <div class="form-group" style="margin-top: 12px;">
 <label data-i18n="lbl_feeding_freq">Fütterungshäufigkeit:</label>
-<select id="fuetterungs_haeufigkeit" onchange="saveDataAuto()">
-<option data-i18n="opt_select">-- Aus der Liste auswählen --</option>
-<option value="1x_taeglich" data-i18n="ff_1x_d">1 x täglich</option>
-<option value="2x_taeglich" data-i18n="ff_2x_d" selected>2 x täglich</option>
-<option value="mehr_als_2x_taeglich" data-i18n="ff_more_d">Mehr als 2 x täglich</option>
-<option value="1x_woechentlich" data-i18n="ff_1x_w">1 x wöchentlich</option>
-<option value="2x_woechentlich" data-i18n="ff_2x_w">2 x wöchentlich</option>
-<option value="mehr_als_2x_woechentlich" data-i18n="ff_more_w">Mehr als 2 x wöchentlich</option>
+<div class="feeding-freq">
+<input type="number" id="fuetterung_anzahl" min="1" max="99" step="1" value="2" oninput="saveDataAuto()">
+<span>x</span>
+<select id="fuetterung_intervall" onchange="saveDataAuto()">
+<option value="taeglich" data-i18n="ff_daily" selected>täglich</option>
+<option value="woechentlich" data-i18n="ff_weekly">wöchentlich</option>
 </select>
+</div>
 </div>
 </div>
 </div>
@@ -889,12 +891,8 @@ fd_flakes: "Flockenfutter",
 fd_granule: "Granulatfutter",
 fd_tabs: "Wels-Tabs / Chips",
 lbl_feeding_freq: "Fütterungshäufigkeit:",
-ff_1x_d: "1 x täglich",
-ff_2x_d: "2 x täglich",
-ff_more_d: "Mehr als 2 x täglich",
-ff_1x_w: "1 x wöchentlich",
-ff_2x_w: "2 x wöchentlich",
-ff_more_w: "Mehr als 2 x wöchentlich",
+ff_daily: "täglich",
+ff_weekly: "wöchentlich",
 lbl_sym_algae: "Welche Algen treten auf?",
 alg_green_thread: "Grüne Fadenalgen",
 alg_green_spot: "Grüne Punktalgen (GSA)",
@@ -1244,12 +1242,8 @@ fd_flakes: "Flake food",
 fd_granule: "Granule food",
 fd_tabs: "Pleco tabs / Chips",
 lbl_feeding_freq: "Feeding frequency:",
-ff_1x_d: "1 x daily",
-ff_2x_d: "2 x daily",
-ff_more_d: "More than 2 x daily",
-ff_1x_w: "1 x weekly",
-ff_2x_w: "2 x weekly",
-ff_more_w: "More than 2 x weekly",
+ff_daily: "daily",
+ff_weekly: "weekly",
 lbl_sym_algae: "Which algae are present?",
 alg_green_thread: "Green thread algae",
 alg_green_spot: "Green spot algae (GSA)",
@@ -1599,10 +1593,23 @@ function saveDataAuto() {
   localStorage.setItem('awr_all_tanks', JSON.stringify(allTanks));
 }
 
+// Legacy data stored the feeding frequency as one fixed choice ("2x_taeglich");
+// it is now a free count plus an interval. "mehr_als_2x" becomes 3.
+function migrateFeedingFrequency(data) {
+  let legacy = data.fuetterungs_haeufigkeit;
+  delete data.fuetterungs_haeufigkeit;
+  if(data.fuetterung_anzahl !== undefined) return;
+  let match = /^(1x|2x|mehr_als_2x)_(taeglich|woechentlich)$/.exec(legacy || '');
+  if(!match) return;
+  data.fuetterung_anzahl = { '1x': '1', '2x': '2', 'mehr_als_2x': '3' }[match[1]];
+  data.fuetterung_intervall = match[2];
+}
+
 function loadTankData() {
   let tankData = allTanks[currentTankName];
   if(!tankData || !tankData.inputs) return;
   let data = tankData.inputs;
+  migrateFeedingFrequency(data);
   for(let id in data) {
     if(MULTI_SELECT_GROUPS.includes(id)) {
       // Legacy data: the group was a single-choice <select>; map its value onto the checkboxes.
